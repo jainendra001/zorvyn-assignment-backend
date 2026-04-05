@@ -21,7 +21,9 @@ services:
       - key: PORT
         value: 10000
       - key: GOOGLE_CLIENT_ID
+        sync: false
       - key: GOOGLE_CLIENT_SECRET
+        sync: false
       - key: GOOGLE_REDIRECT_URI
         value: https://your-render-app-url.onrender.com/api/v1/auth/oauth2/google/callback
 
