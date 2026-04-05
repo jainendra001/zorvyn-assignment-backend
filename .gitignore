@@ -1,0 +1,23 @@
+# Environment & Database
+.env
+.env.*
+*.db
+*.db-journal
+prisma/*.db
+prisma/migrations/**/migration_lock.toml
+
+# Dependencies & Build
+node_modules/
+dist/
+coverage/
+*.log
+
+# Documentation (Ignoring specific artifacts, leaving HLD/LLD/Postman tracked)
+docs/LOCAL_SETUP.md
+docs/DEPLOYMENT_GUIDE.md
+docs/implementation_plan.md
+docs/task.md
+
+# OS files
+.DS_Store
+Thumbs.db

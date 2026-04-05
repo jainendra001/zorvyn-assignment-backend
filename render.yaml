@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: finance-dashboard-backend
+    runtime: node
+    plan: free # or starter
+    buildCommand: npm install && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: finance-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000
+
+databases:
+  - name: finance-db
+    plan: free # Note: Free databases expire in 90 days.
+    databaseName: finance_dashboard
+    user: admin
