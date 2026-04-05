@@ -13,8 +13,6 @@ coverage/
 *.log
 
 # Documentation (Ignoring specific artifacts, leaving HLD/LLD/Postman tracked)
-docs/LOCAL_SETUP.md
-docs/DEPLOYMENT_GUIDE.md
 docs/implementation_plan.md
 docs/task.md
 
