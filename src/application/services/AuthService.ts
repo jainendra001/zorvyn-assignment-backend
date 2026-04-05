@@ -10,6 +10,7 @@ import { RegisterDto, LoginDto, OAuthLoginDto, AuthResultDto, UserResponseDto } 
 import { RoleName } from '../../domain/types';
 import { NotFoundError, UnauthorizedError, ConflictError, InactiveUserError } from '../../domain/errors';
 import { User } from '../../domain/entities/User';
+import { config } from '../../infrastructure/config';
 
 function toUserResponse(user: User): UserResponseDto {
   return {
@@ -92,7 +93,7 @@ export class AuthService implements AuthUseCase {
 
     return {
       accessToken,
-      expiresIn: '1h',
+      expiresIn: config.jwt.expiresIn,
       user: toUserResponse(user),
     };
   }
@@ -135,7 +136,7 @@ export class AuthService implements AuthUseCase {
 
     return {
       accessToken,
-      expiresIn: '1h',
+      expiresIn: config.jwt.expiresIn,
       user: toUserResponse(user),
     };
   }

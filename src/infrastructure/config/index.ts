@@ -13,11 +13,11 @@ dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 export const config = {
   env: process.env.NODE_ENV || 'development',
-  port: parseInt(process.env.PORT || '3000', 10),
+  port: parseInt(process.env.PORT || '4000', 10),
 
   database: {
-    url: process.env.DATABASE_URL || 'file:./dev.db',
-    provider: process.env.DB_PROVIDER || 'sqlite',
+    url: process.env.DATABASE_URL || '',
+    provider: 'postgresql',
   },
 
   jwt: {
@@ -28,7 +28,7 @@ export const config = {
   google: {
     clientId: process.env.GOOGLE_CLIENT_ID || '',
     clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
-    redirectUri: process.env.GOOGLE_REDIRECT_URI || 'http://localhost:3000/api/v1/auth/oauth2/google/callback',
+    redirectUri: process.env.GOOGLE_REDIRECT_URI || 'http://localhost:4000/api/v1/auth/oauth2/google/callback',
   },
 
   logging: {

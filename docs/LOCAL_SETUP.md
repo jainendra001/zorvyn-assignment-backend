@@ -21,9 +21,18 @@ Create your `.env` file (if you haven't already). It should contain the PostgreS
 ```bash
 # In .env
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/finance_db"
-JWT_SECRET="your_super_secret_local_key"
+PRISMA_DATABASE_URL="postgresql://postgres:postgres@localhost:5432/finance_db"
+JWT_SECRET="your_secure_local_development_key_32_chars"
 PORT=4000
+
+# Optional: Google OAuth
+GOOGLE_CLIENT_ID="your_google_client_id"
+GOOGLE_CLIENT_SECRET="your_google_client_secret"
+GOOGLE_REDIRECT_URI="http://localhost:4000/api/v1/auth/oauth2/google/callback"
 ```
+
+> [!TIP]
+> Use the `.env.example` file as a template for all required variables.
 
 ## Step 3: Start the Local Database (Via Docker)
 

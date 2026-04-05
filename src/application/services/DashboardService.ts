@@ -45,7 +45,7 @@ export class DashboardService implements DashboardUseCase {
   }
 
   async getTrends(
-    period: 'monthly' | 'weekly',
+    _period: 'monthly' | 'weekly',
     months: number,
     requestingUser?: User,
   ): Promise<TrendDto[]> {
