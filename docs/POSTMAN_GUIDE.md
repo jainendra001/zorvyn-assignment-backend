@@ -12,11 +12,15 @@ Use these steps to test the API locally after setting up the application.
 2.  Click **Import** and select the `finance-api.postman_collection.json` file.
 3.  You will see a new collection named **Finance Dashboard API** on the left panel.
 
-## Step 2: Configure Environment
+## Step 2: Configure Environments
 
-1.  Click on the **Environment** dropdown and create a new **Global** variable:
-    -   `baseUrl`: `http://localhost:4000/api/v1`
-2.  Alternatively, use the built-in collection variables (already configured).
+1.  Click **Import** and select the two files in the `postman/environments/` folder:
+    -   `local.postman_environment.json`
+    -   `render.postman_environment.json`
+2.  In the top-right corner of Postman, use the **Environment dropdown** to switch:
+    -   Select **Finance API - Local** for local development.
+    -   Select **Finance API - Render** to test your live production deployment.
+3.  The `baseUrl` will update automatically based on your selection.
 
 ## Step 3: Login to Get Authed
 

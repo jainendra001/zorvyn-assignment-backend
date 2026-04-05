@@ -17,6 +17,9 @@ import { logger } from './infrastructure/logging/logger';
 
 export function createApp(container: AwilixContainer): express.Application {
   const app = express();
+  
+  // Required for express-rate-limit to work behind Render's proxy
+  app.set('trust proxy', 1);
 
   // ─── Security Middleware ───
   app.use(helmet());

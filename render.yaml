@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free # or starter
     buildCommand: npm install --include=dev && npx prisma generate && npm run build
-    startCommand: until npx prisma migrate deploy; do echo "DB not ready, retrying in 5s..."; sleep 5; done && npm run start
+    startCommand: until npx prisma migrate deploy; do echo "DB not ready, retrying in 5s..."; sleep 5; done && npx prisma db seed && npm run start
     envVars:
       - key: NODE_ENV
         value: production
